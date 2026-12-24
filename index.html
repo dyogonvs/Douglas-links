@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Douglas Silvestre</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #3C5A80;
+      color: #ffffff;
+    }
+
+    /* ================= ABA 1 (Entrada) ================= */
+    #aba1 {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background-color: #242933; /* 10% visível atrás da foto */
+    }
+
+    /* Foto de fundo da Aba 1 com 90% de opacidade */
+    #aba1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("foto-back-aba1.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.9;
+      z-index: -1;
+    }
+
+    .btn-abrir {
+      background: rgba(36, 41, 51, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 16px 48px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-abrir:active {
+      transform: scale(0.96);
+    }
+
+    .aviso-navegador {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      max-width: 280px;
+    }
+
+    /* ================= ABA 2 (Principal) ================= */
+    #aba2 {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: #3C5A80; /* Fundo estático 100% da tela */
+      overflow-y: auto; /* Apenas rolagem para cima e para baixo */
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 18px 40px;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 44px;
+    }
+
+    /* Botão não interativo "Online agora" no canto superior direito */
+    .badge-online {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .dot-verde {
+      width: 9px;
+      height: 9px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Título "ACESSE AGORA!" */
+    .titulo-topo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: #f3f4f6;
+    }
+
+    .icone-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background-color: #e50914;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+    }
+
+    /* Mensagem principal */
+    .mensagem-destaque {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      max-width: 340px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .mensagem-destaque span.vermelho {
+      color: #ff2a2a;
+    }
+
+    /* Card de perfil estilo chat */
+    .card-chat {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .avatar-wrapper {
+      flex-shrink: 0;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2.5px solid #ff2a2a;
+      box-shadow: 0 0 12px rgba(255, 42, 42, 0.5);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chat-info {
+      flex: 1;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .chat-nome {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .chat-tempo {
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    .chat-texto {
+      font-size: 14px;
+      color: #f3f4f6;
+      line-height: 1.35;
+    }
+
+    /* Lista de botões flutuantes */
+    .lista-botoes {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .btn-link {
+      position: relative;
+      width: 100%;
+      height: 68px; /* Altura fixa para manter o tamanho do botão */
+      min-height: 68px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-link:active {
+      transform: scale(0.97);
+    }
+
+    .btn-link > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Botão 1: OnlyFans com foto de fundo a 40% de opacidade */
+    .btn-of {
+      background: #0b0d11;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-of::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("foto-backonly.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.4; /* 40% de opacidade */
+      z-index: 1;
+    }
+
+    /* Logo do OnlyFans maior, sem esticar o botão */
+    .logo-of-img {
+      width: 42px;
+      height: 42px;
+      max-width: 42px;
+      max-height: 42px;
+      object-fit: contain;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .btn-of span {
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+    }
+
+    /* Botão 2: Privacy */
+    .btn-privacy {
+      background: linear-gradient(90deg, #ff5e00, #ff8800);
+    }
+
+    /* Botão 3: YouTube */
+    .btn-youtube {
+      background: linear-gradient(90deg, #cc0000, #ff0000);
+    }
+
+    /* Botão 4: Twitch */
+    .btn-twitch {
+      background: linear-gradient(90deg, #6441a5, #9146ff);
+    }
+
+    .btn-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* ================= CORAÇÕES SUBINDO ================= */
+    #coracoes-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .coracao {
+      position: absolute;
+      bottom: -40px;
+      font-size: 24px;
+      animation: subir linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    /* ================= MODAL (+18 e Janela Flutuante) ================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #2f3542;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 26px 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-box h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ff4757;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: #e5e7eb;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .modal-botoes {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-btn-confirmar {
+      background: #e50914;
+      color: #fff;
+    }
+
+    .modal-btn-cancelar {
+      background: #4b5563;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ABA 1 ================= -->
+  <section id="aba1">
+    <button class="btn-abrir" onclick="abrirJanelaNavegador()">Abrir</button>
+    <p class="aviso-navegador">
+      Se não abrir sozinho, toque nos três pontinhos (•••) acima e escolha “Abrir no navegador”.
+    </p>
+  </section>
+
+  <!-- Modal flutuante da Aba 1 para encaminhar ao navegador nativo -->
+  <div id="modalNavegador" class="modal-overlay">
+    <div class="modal-box">
+      <h3 style="color:#ffffff;">Abrir página</h3>
+      <p>Deseja continuar para a página principal ou abrir no navegador nativo do seu celular?</p>
+      <div class="modal-botoes">
+        <button class="modal-btn modal-btn-cancelar" onclick="fecharModal('modalNavegador')">Voltar</button>
+        <button class="modal-btn modal-btn-confirmar" style="background:#22c55e;" onclick="irParaAba2()">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABA 2 ================= -->
+  <main id="aba2">
+    <div id="coracoes-container"></div>
+
+    <!-- Botão não interativo Online agora -->
+    <div class="badge-online">
+      <span class="dot-verde"></span>
+      <span>Online agora</span>
+    </div>
+
+    <div class="container">
+      <!-- Título -->
+      <div class="titulo-topo">
+        <span class="icone-check"><i class="fa-solid fa-check"></i></span>
+        <span>ACESSE AGORA!</span>
+      </div>
+
+      <!-- Mensagem com "só vê aqui!" em vermelho -->
+      <h1 class="mensagem-destaque">
+        Conteúdo exclusivo que você <span class="vermelho">só vê aqui!</span>
+      </h1>
+
+      <!-- Card de perfil estilo chat -->
+      <div class="card-chat">
+        <div class="avatar-wrapper">
+          <img src="foto-back-aba1.jpeg" alt="Douglas Silvestre" />
+        </div>
+        <div class="chat-info">
+          <div class="chat-header">
+            <span class="chat-nome">Douglas Silvestre</span>
+            <span class="chat-tempo">agora</span>
+          </div>
+          <p class="chat-texto">Estou online agora! Vamos conversar no chat?</p>
+        </div>
+      </div>
+
+      <!-- Lista de botões -->
+      <div class="lista-botoes">
+        <!-- Botão 1: OnlyFans (com foto 40% opacidade + aviso +18) -->
+        <button type="button" class="btn-link btn-of" onclick="abrirAviso18('https://onlyfans.com/douglassilvestre')">
+          <img src="logo-of.png" alt="OnlyFans" class="logo-of-img" />
+          <span>ACESSO EXCLUSIVO 9$</span>
+        </button>
+
+        <!-- Botão 2: Privacy (com aviso +18) -->
+        <button type="button" class="btn-link btn-privacy" onclick="abrirAviso18('https://privacy.com.br/@douglasssilvestre')">
+          <i class="fa-solid fa-lock btn-icon"></i>
+          <span>PRIVACY</span>
+        </button>
+
+        <!-- Botão 3: YouTube -->
+        <a class="btn-link btn-youtube" href="https://www.youtube.com/@dg7deejay" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-youtube btn-icon"></i>
+          <span>DJ SETS</span>
+        </a>
+
+        <!-- Botão 4: Twitch -->
+        <a class="btn-link btn-twitch" href="https://www.twitch.tv/douglassilvestree" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-twitch btn-icon"></i>
+          <span>LIVE ON</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de aviso +18 (para os botões 1 e 2) -->
+  <div id="modal18" class="modal-overlay">
+    <div class="modal-box">
+      <h3>⚠️ Conteúdo Sensível (+18)</h3>
+      <p>Este link contém conteúdo destinado apenas para maiores de 18 anos. Você confirma que tem 18 anos ou mais?</p>
+      <div class="modal-botoes">
+        <button type="button" class="modal-btn modal-btn-cancelar" onclick="fecharModal('modal18')">Sair</button>
+        <a class="modal-btn modal-btn-confirmar" id="linkConfirmar18" href="#" target="_blank" rel="noopener noreferrer" onclick="fecharModal('modal18')">Tenho +18</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let intervaloCoracoes = null;
+
+    function abrirJanelaNavegador() {
+      document.getElementById("modalNavegador").style.display = "flex";
+    }
+
+    function irParaAba2() {
+      fecharModal("modalNavegador");
+      document.getElementById("aba1").style.display = "none";
+      document.getElementById("aba2").style.display = "block";
+      iniciarCoracoes();
+    }
+
+    function abrirAviso18(url) {
+      const linkConfirmar = document.getElementById("linkConfirmar18");
+      linkConfirmar.href = url;
+      document.getElementById("modal18").style.display = "flex";
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function criarCoracao() {
+      const container = document.getElementById("coracoes-container");
+      const coracao = document.createElement("div");
+      coracao.classList.add("coracao");
+      coracao.textContent = "❤️";
+      coracao.style.left = Math.random() * 92 + "%";
+      coracao.style.fontSize = (Math.random() * 14 + 18) + "px";
+      const duracao = Math.random() * 3 + 4;
+      coracao.style.animationDuration = duracao + "s";
+      container.appendChild(coracao);
+
+      setTimeout(() => {
+        coracao.remove();
+      }, duracao * 1000);
+    }
+
+    function iniciarCoracoes() {
+      if (intervaloCoracoes) return;
+      for (let i = 0; i < 6; i++) {
+        setTimeout(criarCoracao, i * 250);
+      }
+      intervaloCoracoes = setInterval(criarCoracao, 700);
+    }
+  </script>
+</body>
+</html>
