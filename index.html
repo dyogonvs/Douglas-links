@@ -88,13 +88,14 @@
 
     .container {
       max-width: 440px;
+      min-height: calc(100vh - 60px);
       margin: 0 auto;
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-top: 44px;
+      padding-top: 38px;
     }
 
     /* Botão não interativo "Online agora" no canto superior direito */
@@ -125,6 +126,15 @@
       background-color: #22c55e;
       border-radius: 50%;
       box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Cabeçalho fixo no topo */
+    .topo-bloco {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
     }
 
     /* Título "ACESSE AGORA!" */
@@ -159,13 +169,23 @@
       font-weight: 900;
       line-height: 1.15;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 0;
       max-width: 340px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .mensagem-destaque span.vermelho {
       color: #ff2a2a;
+    }
+
+    /* Miolo centralizado entre título e rodapé */
+    .miolo-central {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 0 24px;
     }
 
     /* Card de perfil estilo chat */
@@ -180,7 +200,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 0;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     }
 
@@ -235,7 +255,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .btn-link {
@@ -304,17 +324,12 @@
       white-space: nowrap;
     }
 
-    /* Botão 2: Privacy */
-    .btn-privacy {
-      background: linear-gradient(90deg, #ff5e00, #ff8800);
-    }
-
-    /* Botão 3: YouTube */
+    /* Botão YouTube */
     .btn-youtube {
       background: linear-gradient(90deg, #cc0000, #ff0000);
     }
 
-    /* Botão 4: Twitch */
+    /* Botão Twitch */
     .btn-twitch {
       background: linear-gradient(90deg, #6441a5, #9146ff);
     }
@@ -322,6 +337,28 @@
     .btn-icon {
       font-size: 22px;
       flex-shrink: 0;
+    }
+
+    /* Ícone clicável isolado do X no final */
+    .icone-x-link {
+      margin-top: 24px;
+      color: #ffffff;
+      font-size: 30px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      opacity: 0.92;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .icone-x-link:hover {
+      opacity: 1;
+    }
+
+    .icone-x-link:active {
+      transform: scale(0.92);
     }
 
     /* ================= CORAÇÕES SUBINDO ================= */
@@ -460,61 +497,72 @@
     </div>
 
     <div class="container">
-      <!-- Título -->
-      <div class="titulo-topo">
-        <span class="icone-check"><i class="fa-solid fa-check"></i></span>
-        <span>ACESSE AGORA!</span>
+      <!-- Topo fixo -->
+      <div class="topo-bloco">
+        <!-- Título -->
+        <div class="titulo-topo">
+          <span class="icone-check"><i class="fa-solid fa-check"></i></span>
+          <span>ACESSE AGORA!</span>
+        </div>
+
+        <!-- Mensagem com "só vê aqui!" em vermelho -->
+        <h1 class="mensagem-destaque">
+          Conteúdo exclusivo que você <span class="vermelho">só vê aqui!</span>
+        </h1>
       </div>
 
-      <!-- Mensagem com "só vê aqui!" em vermelho -->
-      <h1 class="mensagem-destaque">
-        Conteúdo exclusivo que você <span class="vermelho">só vê aqui!</span>
-      </h1>
+      <!-- Miolo centralizado -->
+      <div class="miolo-central">
+        <!-- Lista de botões -->
+        <div class="lista-botoes">
+          <!-- Primeira opção: OnlyFans (com foto 40% opacidade + aviso +18) -->
+          <button type="button" class="btn-link btn-of" onclick="abrirAviso18('https://onlyfans.com/douglassilvestre')">
+            <img src="logo-of.png" alt="OnlyFans" class="logo-of-img" />
+            <span>ACESSO EXCLUSIVO 9$</span>
+          </button>
 
-      <!-- Card de perfil estilo chat -->
-      <div class="card-chat">
-        <div class="avatar-wrapper">
-          <img src="foto-back-aba1.jpeg" alt="Douglas Silvestre" />
-        </div>
-        <div class="chat-info">
-          <div class="chat-header">
-            <span class="chat-nome">Douglas Silvestre</span>
-            <span class="chat-tempo">agora</span>
+          <!-- Segunda fileira: Card de perfil estilo chat -->
+          <div class="card-chat">
+            <div class="avatar-wrapper">
+              <img src="foto-back-aba1.jpeg" alt="Douglas Silvestre" />
+            </div>
+            <div class="chat-info">
+              <div class="chat-header">
+                <span class="chat-nome">Douglas Silvestre</span>
+                <span class="chat-tempo">agora</span>
+              </div>
+              <p class="chat-texto">Estou online agora! Vamos conversar no chat?</p>
+            </div>
           </div>
-          <p class="chat-texto">Estou online agora! Vamos conversar no chat?</p>
+
+          <!-- YouTube -->
+          <a class="btn-link btn-youtube" href="https://www.youtube.com/@dg7deejay" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-youtube btn-icon"></i>
+            <span>DJ SETS</span>
+          </a>
+
+          <!-- Twitch -->
+          <a class="btn-link btn-twitch" href="https://www.twitch.tv/douglassilvestree" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-twitch btn-icon"></i>
+            <span>LIVE ON</span>
+          </a>
         </div>
       </div>
 
-      <!-- Lista de botões -->
-      <div class="lista-botoes">
-        <!-- Botão 1: OnlyFans (com foto 40% opacidade + aviso +18) -->
-        <button type="button" class="btn-link btn-of" onclick="abrirAviso18('https://onlyfans.com/douglassilvestre')">
-          <img src="logo-of.png" alt="OnlyFans" class="logo-of-img" />
-          <span>ACESSO EXCLUSIVO 9$</span>
-        </button>
-
-        <!-- Botão 2: Privacy (com aviso +18) -->
-        <button type="button" class="btn-link btn-privacy" onclick="abrirAviso18('https://privacy.com.br/@douglasssilvestre')">
-          <i class="fa-solid fa-lock btn-icon"></i>
-          <span>PRIVACY</span>
-        </button>
-
-        <!-- Botão 3: YouTube -->
-        <a class="btn-link btn-youtube" href="https://www.youtube.com/@dg7deejay" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-youtube btn-icon"></i>
-          <span>DJ SETS</span>
-        </a>
-
-        <!-- Botão 4: Twitch -->
-        <a class="btn-link btn-twitch" href="https://www.twitch.tv/douglassilvestree" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-twitch btn-icon"></i>
-          <span>LIVE ON</span>
-        </a>
-      </div>
+      <!-- Ícone clicável do X no final -->
+      <a
+        class="icone-x-link"
+        href="https://x.com/namoradorrr?s=11"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X"
+      >
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
     </div>
   </main>
 
-  <!-- Modal de aviso +18 (para os botões 1 e 2) -->
+  <!-- Modal de aviso +18 -->
   <div id="modal18" class="modal-overlay">
     <div class="modal-box">
       <h3>⚠️ Conteúdo Sensível (+18)</h3>
@@ -535,8 +583,42 @@
 
     function irParaAba2() {
       fecharModal("modalNavegador");
-      document.getElementById("aba1").style.display = "none";
-      document.getElementById("aba2").style.display = "block";
+
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const jaEstaNaAba2 = window.location.search.includes("aba=2");
+      const podeUsarIntent =
+        window.location.protocol === "https:" &&
+        window.location.hostname === "douglassilvestre.com.br";
+
+      if (isAndroid && !jaEstaNaAba2 && podeUsarIntent) {
+        const destino = new URL(window.location.href);
+        destino.searchParams.set("aba", "2");
+        const intentUrl = `intent://${destino.host}${destino.pathname}${destino.search}#Intent;scheme=https;package=com.android.chrome;end;`;
+
+        let saiuDaPagina = false;
+        const onHide = () => { saiuDaPagina = true; };
+        document.addEventListener("visibilitychange", onHide, { once: true });
+
+        window.location.href = intentUrl;
+
+        setTimeout(() => {
+          document.removeEventListener("visibilitychange", onHide);
+          if (!saiuDaPagina) {
+            mostrarAba2();
+          }
+        }, 600);
+        return;
+      }
+
+      mostrarAba2();
+    }
+
+    function mostrarAba2() {
+      const aba1 = document.getElementById("aba1");
+      const aba2 = document.getElementById("aba2");
+      aba1.style.setProperty("display", "none", "important");
+      aba2.style.setProperty("display", "block", "important");
+      aba2.scrollTop = 0;
       iniciarCoracoes();
     }
 
@@ -572,6 +654,10 @@
         setTimeout(criarCoracao, i * 250);
       }
       intervaloCoracoes = setInterval(criarCoracao, 700);
+    }
+
+    if (window.location.search.includes("aba=2")) {
+      mostrarAba2();
     }
   </script>
 </body>
